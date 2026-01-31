@@ -1,0 +1,1060 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Server: Start All",
+            "dependsOn": [
+                "Server: Start Embedding",
+                "Server: Start Llama.cpp",
+                "Server: Start RAG",
+                "Server: Start MCP"
+            ],
+            "dependsOrder": "parallel",
+            "group": "Server"
+        },
+        {
+            "label": "RAG: Index ALL Contexts",
+            "dependsOn": [
+                "RAG: Index JUCE Docs",
+                "RAG: Index Vue Docs",
+                "RAG: Index React Docs",
+                "RAG: Index Angular Docs",
+                "RAG: Index Svelte Docs",
+                "RAG: Index DSP Docs",
+                "RAG: Index HTML Docs",
+                "RAG: Index CSS Docs",
+                "RAG: Index JavaScript Docs",
+                "RAG: Index JSON Docs",
+                "RAG: Index CMake Docs",
+                "RAG: Index Clang Docs",
+                "RAG: Index Ninja Docs",
+                "RAG: Index VS Code Docs",
+                "RAG: Index VST3 Docs",
+                "RAG: Index CLAP Docs",
+                "RAG: Index Audio Unit Docs",
+                "RAG: Index AAX Docs",
+                "RAG: Index ASIO Docs",
+                "RAG: Index PortAudio Docs",
+                "RAG: Index iPlug2 Docs",
+                "RAG: Index WebView2 Docs"
+            ],
+            "dependsOrder": "sequence",
+            "group": "RAG"
+        },
+        {
+            "label": "Server: Stop All",
+            "dependsOn": [
+                "Server: Stop Llama.cpp",
+                "Server: Stop Embedding",
+                "Server: Stop RAG",
+                "Server: Stop MCP"
+            ],
+            "dependsOrder": "parallel",
+            "group": "Server"
+        },
+        {
+            "label": "Server: Start Llama.cpp",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "C:\\Users\\marku\\.continue\\llama-vscode-autostart.ps1"
+            ],
+            "isBackground": true,
+            "group": "Server",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            }
+        },
+        {
+            "label": "Server: Stop Llama.cpp",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "C:\\Users\\marku\\.continue\\llama-stop.ps1"
+            ],
+            "isBackground": false,
+            "group": "Server",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Server: Start Embedding",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/../embedding-server-misc/start.ps1"
+            ],
+            "isBackground": true,
+            "group": "Server",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            }
+        },
+        {
+            "label": "Server: Stop Embedding",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/../embedding-server-misc/stop.ps1"
+            ],
+            "isBackground": false,
+            "group": "Server",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Server: Start RAG",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/../rag-server-misc/start.ps1"
+            ],
+            "isBackground": true,
+            "group": "Server",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            }
+        },
+        {
+            "label": "Server: Stop RAG",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/../rag-server-misc/stop.ps1"
+            ],
+            "isBackground": false,
+            "group": "Server",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Server: Start MCP",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/../mcp-server-misc/start-sse.ps1"
+            ],
+            "isBackground": true,
+            "group": "Server",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
+            }
+        },
+        {
+            "label": "Server: Stop MCP",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/../mcp-server-misc/stop.ps1"
+            ],
+            "isBackground": false,
+            "group": "Server",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Server: Show Status",
+            "type": "process",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-Command",
+                "& { Write-Host 'LLAMA SERVER:' -ForegroundColor Cyan; Get-Process llama-server -ErrorAction SilentlyContinue | Select-Object ProcessName, Id, CPU, Memory; Write-Host 'EMBEDDING SERVER:' -ForegroundColor Cyan; Get-Process python -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like '*embedding*' } | Select-Object ProcessName, Id, CPU, Memory; Write-Host 'MCP SERVER:' -ForegroundColor Cyan; Get-Process python -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like '*mcp*' } | Select-Object ProcessName, Id, CPU, Memory }"
+            ],
+            "isBackground": false,
+            "group": "Server",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "LLM: MCP Smoke Tests",
+            "type": "shell",
+            "command": "C:/Users/marku/Documents/GitHub/artqcid/ai-projects/qwen2.5-7b-training/.venv/Scripts/python.exe",
+            "args": [
+                "-m",
+                "pytest",
+                "llm-test-suite/tests/mcp/",
+                "-v",
+                "--color=yes",
+                "--tb=short"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false,
+            "group": "LLM",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "test-mcp"
+            }
+        },
+        {
+            "label": "LLM: Embedding Smoke Tests",
+            "type": "shell",
+            "command": "C:/Users/marku/Documents/GitHub/artqcid/ai-projects/qwen2.5-7b-training/.venv/Scripts/python.exe",
+            "args": [
+                "-m",
+                "pytest",
+                "llm-test-suite/tests/embedding/",
+                "-v",
+                "--color=yes",
+                "--tb=short"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false,
+            "group": "LLM",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "test-embedding"
+            }
+        },
+        {
+            "label": "LLM: ALL Smoke Tests",
+            "type": "shell",
+            "command": "C:/Users/marku/Documents/GitHub/artqcid/ai-projects/qwen2.5-7b-training/.venv/Scripts/python.exe",
+            "args": [
+                "-m",
+                "pytest",
+                "llm-test-suite/tests/",
+                "-v",
+                "--color=yes",
+                "--tb=short",
+                "-k",
+                "smoke"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false,
+            "group": "LLM",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "test-all-smoke"
+            },
+            "dependsOn": [
+                "LLM: MCP Smoke Tests",
+                "LLM: Embedding Smoke Tests",
+                "LLM: RAG Smoke Tests"
+            ]
+        },
+        {
+            "label": "LLM: ALL Tests",
+            "type": "shell",
+            "command": "C:/Users/marku/Documents/GitHub/artqcid/ai-projects/qwen2.5-7b-training/.venv/Scripts/python.exe",
+            "args": [
+                "-m",
+                "pytest",
+                "llm-test-suite/tests/",
+                "-v",
+                "--color=yes",
+                "--tb=short"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false,
+            "group": "LLM",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "test-all"
+            }
+        },
+        {
+            "label": "LLM: RAG Smoke Tests",
+            "type": "shell",
+            "command": "C:/Users/marku/Documents/GitHub/artqcid/ai-projects/qwen2.5-7b-training/.venv/Scripts/python.exe",
+            "args": [
+                "-m",
+                "pytest",
+                "llm-test-suite/tests/rag/",
+                "-v",
+                "--color=yes",
+                "--tb=short"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false,
+            "group": "LLM",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "test-rag"
+            }
+        },
+        {
+            "label": "LLM: RAG Quality Gate Tests",
+            "type": "shell",
+            "command": "C:/Users/marku/Documents/GitHub/artqcid/ai-projects/qwen2.5-7b-training/.venv/Scripts/python.exe",
+            "args": [
+                "-m",
+                "pytest",
+                "llm-test-suite/tests/rag/test_rag_quality_gate.py",
+                "-v",
+                "--color=yes",
+                "--tb=short"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false,
+            "group": "LLM",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "test-quality-gate"
+            }
+        },
+        {
+            "label": "LLM: MCP RAG-First Tests",
+            "type": "shell",
+            "command": "C:/Users/marku/Documents/GitHub/artqcid/ai-projects/qwen2.5-7b-training/.venv/Scripts/python.exe",
+            "args": [
+                "-m",
+                "pytest",
+                "llm-test-suite/tests/mcp/test_mcp_rag_first.py",
+                "-v",
+                "--color=yes",
+                "--tb=short"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false,
+            "group": "LLM",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "test-rag-first"
+            }
+        },
+        {
+            "label": "LLM: RAG-First Architecture Tests",
+            "type": "shell",
+            "command": "C:/Users/marku/Documents/GitHub/artqcid/ai-projects/qwen2.5-7b-training/.venv/Scripts/python.exe",
+            "args": [
+                "-m",
+                "pytest",
+                "llm-test-suite/tests/rag/test_rag_quality_gate.py",
+                "llm-test-suite/tests/mcp/test_mcp_rag_first.py",
+                "-v",
+                "--color=yes",
+                "--tb=short"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false,
+            "group": "LLM",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "test-rag-architecture"
+            }
+        },
+        {
+            "label": "LLM: RAG Hybrid Search Tests",
+            "type": "shell",
+            "command": "C:/Users/marku/Documents/GitHub/artqcid/ai-projects/qwen2.5-7b-training/.venv/Scripts/python.exe",
+            "args": [
+                "-m",
+                "pytest",
+                "llm-test-suite/tests/rag/test_hybrid_search.py",
+                "-v",
+                "--color=yes",
+                "--tb=short"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": false,
+            "group": "LLM",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "test-hybrid"
+            }
+        },
+        {
+            "label": "RAG: Index JUCE Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "juce",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index Vue Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "vue",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index React Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "react",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index Angular Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "angular",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index Svelte Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "svelte",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index DSP Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "dsp",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index HTML Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "html",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index CSS Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "css",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index JavaScript Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "js",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index JSON Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "json",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index CMake Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "cmake",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index Clang Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "clang",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index Ninja Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "ninja",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index VS Code Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "vscode",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index VST3 Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "vst",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index CLAP Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "clap",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index Audio Unit Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "au",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index AAX Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "aax",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index WebView2 Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "webview2",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index ASIO Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "asio",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index PortAudio Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "portaudio",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Index iPlug2 Docs",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "index",
+                "-c",
+                "iplug2",
+                "--all-tiers",
+                "--rag-url",
+                "http://127.0.0.1:8002"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: Verify All Context URLs",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/../rag-server-misc/verify_all_contexts.ps1"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        },
+        {
+            "label": "RAG: List All Contexts",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "rag_server.indexing.cli",
+                "list-contexts"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/../rag-server-misc"
+            },
+            "isBackground": false,
+            "group": "RAG",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true,
+                "group": "indexing"
+            }
+        }
+    ]
+}
